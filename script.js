@@ -78,4 +78,19 @@ searchForm.addEventListener("submit", (e) => {
 });
 
 // Load a default city on startup
-fetchWeather("Addis Ababa");
+fetchWeather("    // 1. Convert city name to latitude & longitude
+    const geoUrl = `https://open-meteo.com{encodeURIComponent(city)}&count=1&language=en&format=json`;
+    const geoRes = await fetch(geoUrl);
+    const geoData = await geoRes.json();
+
+    if (!geoData.results || geoData.results.length === 0) {
+      throw new Error("City not found. Please try another name.");
+    }
+
+    const { latitude, longitude, name, country } = geoData.results[0];
+
+    // 2. Fetch current weather using coordinates
+    const weatherUrl = `https://open-meteo.com{latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`;
+    const weatherRes = await fetch(weatherUrl);
+    const weatherData = await weatherRes.json();
+");
